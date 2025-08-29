@@ -1,0 +1,78 @@
+ @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            font-size: 50px;
+            font-weight: 300;
+        }
+
+
+.container{
+  padding: 3rem;
+  display: flex;
+  align-items: center;
+}
+
+/* container names */
+
+.nav-container{
+  margin: 3rem;
+  margin-left: 5rem;
+  display: flex;
+  width: 40rem;
+  align-items: center;
+}
+
+.buttons{
+  display: flex;
+  margin-left: 72rem;
+  text-align: center;
+  margin-top: 3rem;
+  gap:2rem
+}
+
+.buttons a{
+  color: white;
+}
+
+.text-container{
+  position: absolute;
+  right: 12rem;
+  bottom: 6em;
+  width: 13rem;
+}
+
+
+a{
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  text-decoration: none;
+}
+
+
+
+        a:hover {
+            color: gray;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+            font-weight: 400;
+            color-scheme: light dark;
+            color: rgba(255, 255, 255, 0.87);
+            background-image: url("web_bg.jpg");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center center;
+            background-attachment: fixed;
+            height: 100vh;
+            overflow: hidden;
+              align-items: center;
+            justify-content: center;
+        }

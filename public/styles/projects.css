@@ -1,0 +1,299 @@
+ @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            font-size: 50px;
+            font-weight: 300;
+        }
+
+
+.container{
+  padding: 3rem;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  margin-right: 5rem;
+  /* display: flex;text-align: center; */
+}
+
+/* container names */
+
+/* .nav-container{
+  margin: 3rem;
+  margin-left: 5rem;
+  display: flex;
+  width: 40rem;
+  align-items: center;
+} */
+
+.buttons{
+  display: flex;
+  margin-left: 72rem;
+  gap:2rem
+}
+
+.buttons a{
+  color: white;
+}
+
+.text-container{
+  position: absolute;
+  right: 12rem;
+  bottom: 6em;
+  width: 13rem;
+}
+
+
+a{
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  text-decoration: none;
+}
+
+
+
+        a:hover {
+            color: gray;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+            font-weight: 400;
+            color-scheme: light dark;
+            color: rgba(255, 255, 255, 0.87);
+            background-image: url("web_bg.jpg");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center center;
+            background-attachment: fixed;
+            height: 100vh;
+            overflow: hidden;
+              align-items: center;
+            justify-content: center;
+        }
+
+        .gallery {
+          margin: 0;
+          padding: 0;
+            position: relative;
+            width: 100%;
+            height: 40rem
+;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .music-label {
+            font-size: 1.2rem;
+            color: #ccc;
+            font-weight: 500;
+            position: absolute;
+            top: 80px;
+            left: 120px;
+            z-index: 10;
+        }
+
+        .swiper-container {
+            position: relative;
+            width: 100%;
+            height: 30rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .cards {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            list-style: none;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            transform-style: preserve-3d;
+        }
+
+        .cards li {
+            background: #6a5a7a;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            user-select: none;
+            margin: 0 10px;
+            opacity: 0.7;
+        }
+
+        /* Far side cards (smallest) */
+        .cards li.far-left,
+        .cards li.far-right {
+            width: 80px;
+            height: 120px;
+            font-size: 1.2rem;
+            opacity: 0.4;
+            background: #4a4a5a;
+            transform: scale(0.8);
+        }
+
+        /* Adjacent cards (medium) */
+        .cards li.left,
+        .cards li.right {
+            width: 120px;
+            height: 180px;
+            font-size: 1.8rem;
+            opacity: 0.7;
+            background: #6a5a7a;
+            transform: scale(0.9);
+        }
+
+        /* Center card (largest) */
+        .cards li.center {
+            width: 30rem;
+            height: 30rem;
+            font-size: 2.5rem;
+            opacity: 1;
+            background: #a68ac7;
+            transform: scale(1);
+            box-shadow: 0 15px 40px rgba(166, 138, 199, 0.3);
+            z-index: 5;
+        }
+
+        .cards li::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            border-radius: 15px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .cards li:hover::before {
+            opacity: 1;
+        }
+
+        .navigation {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            position: absolute;
+            bottom: 5rem;
+            padding: 2rem;
+            gap: 5rem;
+        }
+
+        .nav-btn {
+             border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            height: 2rem;
+        }
+
+        .nav-btn.prev {
+            background-color: #4a4a5a00;
+            font-size: 30px;
+            color: white;
+            width: 3rem;
+        }
+
+        .nav-btn.next {
+            background-color: #4a4a5a00;
+            font-size: 30px;
+            color: white;
+            width: 3rem;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-btn.prev:hover {
+            background: #bebebe7f;
+        }
+
+        .nav-btn.next:hover {
+            background: #bdbdbd80;
+        }
+
+        .nav-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Touch/drag variables */
+        .cards.dragging {
+            transition: none;
+        }
+
+        .cards.dragging * {
+            pointer-events: none;
+        }
+
+        @media (max-width: 768px) {
+            .cards li.center {
+                width: 140px;
+                height: 200px;
+                font-size: 2rem;
+            }
+            
+            .cards li.left,
+            .cards li.right {
+                width: 100px;
+                height: 150px;
+                font-size: 1.5rem;
+            }
+            
+            .cards li.far-left,
+            .cards li.far-right {
+                width: 60px;
+                height: 100px;
+                font-size: 1rem;
+            }
+            
+            .nav-btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .cards li.center {
+                width: 120px;
+                height: 180px;
+                font-size: 1.8rem;
+            }
+            
+            .cards li.left,
+            .cards li.right {
+                width: 80px;
+                height: 120px;
+                font-size: 1.3rem;
+            }
+            
+            .cards li.far-left,
+            .cards li.far-right {
+                width: 50px;
+                height: 80px;
+                font-size: 0.9rem;
+            }
+        }  

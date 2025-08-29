@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+
+
+*{
+  margin: 0;
+  padding: 0;
+}
+
+h1{
+  font-size: 50px;
+  font-weight: 300;
+}
+
+a{
+  text-decoration: none;
+  color: white;
+}
+
+a:hover {
+  color: gray;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-image: url("web_bg.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center center;
+  background-attachment: fixed;
+
+}
+
+.container{
+  padding: 3rem;
+}
+
+/* container names */
+
+.nav-container{
+  margin: 3rem;
+  margin-left: 5rem;
+  display: flex;
+  flex-direction: column;   
+  width: 40rem;
+}
+
+.text-container{
+  position: absolute;
+  right: 12rem;
+  bottom: 6em;
+  width: 13rem;
+}
+
+
+a{
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+p{
+  font-style: italic;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}

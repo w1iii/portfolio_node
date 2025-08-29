@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects </title>
+    <link rel="stylesheet" href="./styles/projects.css">
+
+</head>
+<body>
+
+
+  <div class="container">
+          <h1>PROJECTS</h1>
+          <div class="buttons">
+           <a href="/">Home</a>
+          <a href="/info">Info</a>
+          <a href="/contact">Contact</a>
+          </div>
+        </div>
+       
+      </div>
+    <div class="gallery">        
+        <div class="swiper-container">
+            <ul class="cards" id="cards">
+                <li data-index="0"><a href="#">0</a></li>
+                <li data-index="1">1</li>
+                <li data-index="2">2</li>
+                <li data-index="3">3</li>
+          
+            </ul>
+        </div>
+        
+        <div class="navigation">
+            <button class="nav-btn prev" id="prevBtn"><</button>
+            <button class="nav-btn next" id="nextBtn">></button>
+        </div>
+    </div>
+
+    <script>
+        class LinearMusicSwiper {
+            constructor() {
+                this.cards = document.getElementById('cards');
+                this.cardElements = this.cards.querySelectorAll('li');
+                this.currentIndex = 2; // Start with card "2" in center
+                this.totalCards = this.cardElements.length;
+                this.isAnimating = false;
+                this.visibleCards = 5; // Show 5 cards total (2 on each side + center)
+                
+                // Touch/drag variables
+                this.isDragging = false;
+                this.startX = 0;
+                this.currentX = 0;
+                this.threshold = 80;
+                this.startTransform = 0;
+                
+                this.init();
+            }
+            
+            init() {
+                this.updateCardPositions();
+                this.bindEvents();
+            }
+            
+            bindEvents() {
+                // Navigation buttons
+                document.getElementById('prevBtn').addEventListener('click', () => this.prevSlide());
+                document.getElementById('nextBtn').addEventListener('click', () => this.nextSlide());
+                
+                
+                // Touch events
+                this.cards.addEventListener('touchstart', (e) => this.handleTouchStart(e), { passive: true });
+                this.cards.addEventListener('touchmove', (e) => this.handleTouchMove(e), { passive: false });
+                this.cards.addEventListener('touchend', () => this.handleTouchEnd());
+                
+                // Mouse events
+                this.cards.addEventListener('mousedown', (e) => this.handleMouseDown(e));
+                this.cards.addEventListener('mousemove', (e) => this.handleMouseMove(e));
+                this.cards.addEventListener('mouseup', () => this.handleMouseUp());
+                this.cards.addEventListener('mouseleave', () => this.handleMouseUp());
+                
+                // Keyboard navigation
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'ArrowLeft') this.prevSlide();
+                    if (e.key === 'ArrowRight') this.nextSlide();
+                });
+            }
+            
+            handleTouchStart(e) {
+                this.isDragging = true;
+                this.startX = e.touches[0].clientX;
+                this.cards.classList.add('dragging');
+            }
+            
+            handleTouchMove(e) {
+                if (!this.isDragging) return;
+                e.preventDefault();
+                this.currentX = e.touches[0].clientX;
+            }
+            
+            handleTouchEnd() {
+                if (!this.isDragging) return;
+                
+                this.isDragging = false;
+                this.cards.classList.remove('dragging');
+                const deltaX = this.currentX - this.startX;
+                
+                if (Math.abs(deltaX) > this.threshold) {
+                    if (deltaX > 0) {
+                        this.prevSlide();
+                    } else {
+                        this.nextSlide();
+                    }
+                }
+            }
+            
+            handleMouseDown(e) {
+                this.isDragging = true;
+                this.startX = e.clientX;
+                this.cards.classList.add('dragging');
+                e.preventDefault();
+            }
+            
+            handleMouseMove(e) {
+                if (!this.isDragging) return;
+                this.currentX = e.clientX;
+            }
+            
+            handleMouseUp() {
+                if (!this.isDragging) return;
+                
+                this.isDragging = false;
+                this.cards.classList.remove('dragging');
+                const deltaX = this.currentX - this.startX;
+                
+                if (Math.abs(deltaX) > this.threshold) {
+                    if (deltaX > 0) {
+                        this.prevSlide();
+                    } else {
+                        this.nextSlide();
+                    }
+                }
+            }
+            
+            nextSlide() {
+                if (this.isAnimating) return;
+                this.currentIndex = (this.currentIndex + 1) % this.totalCards;
+                this.updateCardPositions();
+            }
+            
+            prevSlide() {
+                if (this.isAnimating) return;
+                this.currentIndex = (this.currentIndex - 1 + this.totalCards) % this.totalCards;
+                this.updateCardPositions();
+            }
+            
+            goToSlide(index) {
+                if (this.isAnimating || index === this.currentIndex) return;
+                this.currentIndex = index;
+                this.updateCardPositions();
+            }
+            
+            updateCardPositions() {
+                this.isAnimating = true;
+                
+                this.cardElements.forEach((card, index) => {
+                    // Calculate position relative to current center
+                    const position = index - this.currentIndex;
+                    
+                    // Remove all position classes
+                    card.classList.remove('center', 'left', 'right', 'far-left', 'far-right');
+                    card.style.display = 'flex';
+                    
+                    // Apply appropriate class based on position
+                    if (position === 0) {
+                        card.classList.add('center');
+                    } else if (position === -1) {
+                        card.classList.add('left');
+                    } else if (position === 1) {
+                        card.classList.add('right');
+                    } else if (position === -2) {
+                        card.classList.add('far-left');
+                    } else if (position === 2) {
+                        card.classList.add('far-right');
+                    } else {
+                        // Hide cards that are too far from center
+                        card.style.display = 'none';
+                    }
+                    
+                    // Handle wrap-around for circular navigation
+                    const wrappedPosition = position > this.totalCards / 2 ? 
+                        position - this.totalCards : 
+                        position < -this.totalCards / 2 ? 
+                        position + this.totalCards : 
+                        position;
+                    
+                    if (Math.abs(wrappedPosition) <= 2 && position !== wrappedPosition) {
+                        card.style.display = 'flex';
+                        if (wrappedPosition === -1) card.classList.add('left');
+                        else if (wrappedPosition === 1) card.classList.add('right');
+                        else if (wrappedPosition === -2) card.classList.add('far-left');
+                        else if (wrappedPosition === 2) card.classList.add('far-right');
+                    }
+                });
+                
+                setTimeout(() => {
+                    this.isAnimating = false;
+                }, 600);
+            }
+        }
+        
+        // Initialize swiper when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            new LinearMusicSwiper();
+        });
+    </script>
+</body>
+</html>
